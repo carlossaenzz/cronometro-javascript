@@ -1,78 +1,80 @@
-const btnIniciar = document.getElementById('boton-iniciar')
-const btnPausar = document.getElementById('boton-pausar')
-const btnReiniciar = document.getElementById('boton-reiniciar')
+// capturo los botones de la interfaz para poder controlarlos con JavaScript
+const btnIniciar = document.getElementById('boton-iniciar');
+const btnPausar = document.getElementById('boton-pausar');
+const btnReiniciar = document.getElementById('boton-reiniciar');
 
-btnPausar.addEventListener('click', stop);
-btnReiniciar.addEventListener('click', reset);
+// variables para almacenar el tiempo 
+let [milisegundos, segundos, minutos, horas] = [0, 0, 0, 0];
 
-
-let [milisegundos, segundos, minutos, horas] = [0, 0, 0];
-
+// control de intervalo y estado del cronómtro
 let intervaloDeTiempo;
 let estadoCronometro = 'pausado';
 
+// función que actualiza el tiempo cada 10 milisegundos
 function actulizarCronometro() {
     milisegundos++;
 
-    if (milisegundos / 60 === 1) {
+    // cuando los milisegundos llegan a 100, se convierten en un segundo
+    if (milisegundos >= 100) {  // 10 x 10ms = 1s
         milisegundos = 0;
         segundos++;
 
-        if (segundos / 60 === 1) {
+        // cuando los segundos llegan a 100, se convierten en un minuto
+        if (segundos >= 100) {
             segundos = 0;
             minutos++;
 
-            if (minutos / 60 === 1) {
+            // cuando los minutos llegan a 100, se convierten en una hora
+            if (minutos >= 100) {
                 minutos = 0;
                 horas++;
             }
         }
     }
-    // 
+
+    // formato de unidades de tempo para que siempre tengan 2 dígitos
     const milisegundosConFormato = asignarFormato(milisegundos);
     const segundosConFormato = asignarFormato(segundos);
     const minutosConFormato = asignarFormato(minutos);
     const horasConFormato = asignarFormato(horas);
 
+    // muestrar el cronómetro en pantalla
     const cronometro = document.getElementById('cronometro');
     cronometro.innerText = `${horasConFormato}:${minutosConFormato}:${segundosConFormato}:${milisegundosConFormato}`;
-}
+};
 
+// función que agrega un 0 delante si la unidad es menor a 10
 function asignarFormato(unidadDeTiempo) {
     return unidadDeTiempo < 10 ? '0' + unidadDeTiempo : unidadDeTiempo;
-}
+};
 
+// boton Iniciar
 btnIniciar.addEventListener('click', function () {
-    intervaloDeTiempo = window.setInterval(actulizarCronometro, 1000);
-    document.getElementById('boton-iniciar').innerHTML = `<i class="bi bi-play-fill" id="boton-iniciar"></i>`;
-    btnIniciar.classList.add('inicia');
-    btnIniciar.classList.remove('pausa');
+    intervaloDeTiempo = setInterval(actulizarCronometro, 10); // llamar a la función cada 10 ms
+    document.getElementById('boton-iniciar').innerHTML = `<i class="bi bi-play-fill" </i>`;
     estadoCronometro = 'andando'
 
-
 });
+
+// botón Pausar
 btnPausar.addEventListener('click', function () {
-    window.clearInterval(intervaloDeTiempo);
-    document.getElementById('boton-pausa').innerHTML = `<i class="bi bi-pause-fill" id="boton-pausar"></i>`;
-    btnIniciar.classList.add('inicia-');
-    btnIniciar.classList.remove('pausa-');
+    window.clearInterval(intervaloDeTiempo);  // pausar el cronometro
+    document.getElementById('boton-pausar').innerHTML = `<i class="bi bi-pause-fill" </i>`;
     estadoCronometro = 'pausado';
 });
 
+// botón Reiniciar
 btnReiniciar.addEventListener('click', function () {
-    window.clearInterval(intervaloDeTiempo);
+    window.clearInterval(intervaloDeTiempo);  // pausa el cronómetro si está andando
 
-    // reiniciar
+    // reiniciar todas las unidades de tiempo
     milisegundos = 0;
     segundos = 0;
     minutos = 0;
     horas = 0;
-    document.getElementById('container-button').innerHTML = '00:00:00:00';
 
-    // botones
-    document.getElementById('boton-iniciar').innerHTML = `<i class="bi bi-arrow-clockwise" id="boton-reiniciar"></i>`;
-    btnIniciar.classList.add('inicia-');
-    btnIniciar.classList.remove('pausa-');
-    // estado
-    estadoCronometro = 'reinicio';
+    // actualizar cronometro en pantalla
+    document.getElementById('cronometro').innerHTML = '00:00:00:00';
+
+    estadoCronometro = 'reiniciado';
 });
