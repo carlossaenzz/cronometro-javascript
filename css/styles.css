@@ -1,0 +1,74 @@
+/* variables css */
+:root {
+    /* paleta */
+    --color-primario: linear-gradient(to right, #1aa2eb, #7da0a8);
+    --fondo-gradient: #3AAED8;
+    --color-texto: #242121;
+    /* color botones */
+    --color-botones: #6dd5ed;
+    /* efecto hover */
+    --color-hover: #28c8ec;
+    /* tipografia */
+    --fuente-texto: 'Open Sans', sans-serif;
+    --sombra-suave: rgba(0, 0, 0, 0.2); 
+}
+
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* estilos generales */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    background: var(--fondo-gradient);
+    color: var(--color-texto);
+}
+
+/* contenedor principal */
+.container {
+    width: 460px;
+    height: 280px;
+    background: var(--color-primario);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    user-select: none;
+    box-shadow: 0 6px 15px var(--sombra-suave);
+}
+
+/* estilos para el cronometro */
+.cronometro {
+    display: flex;
+    gap: 10px;
+    font-size: 4rem;
+    font-family: var(--fuente-texto);
+    margin-top: 3rem;
+}
+
+.container-button{
+    padding: 10px;
+    margin-bottom: 2rem;
+}
+
+/* botones */
+.botones{
+    font-size: 2rem;
+    margin: 15px;
+    padding: 10px;
+    cursor: pointer;
+    background: var(--color-botones);
+    border-style: none;
+}
+
+.botones:hover {
+    background: var(--color-hover);
+    transition: 0.3s;
+}
